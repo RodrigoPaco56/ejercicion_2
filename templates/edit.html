@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Editar Registro</h2>
+    <form action="/update" method="post">
+        <input type="hidden" name="id" value="{{ persona.id }}">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" name="nombre" value="{{ persona.nombre }}" placeholder="nombre de la persona" required>
+        </div>
+        <div class="mb-3">
+            <label for="telefono" class="form-label">Telefono</label>
+            <input type="text" class="form-control" name="telefono" value="{{ persona.telefono }}" placeholder="telefono de la persona" required>
+        </div>
+        <div class="mb-3">
+            <label for="fecha_nacimiento" class="form-label">Fecha de Nacimiento</label>
+            <input type="date" class="form-control" name="fecha_nacimiento" value="{{ persona.fecha_nacimiento }}" placeholder="fecha de nacimineto" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Actualizar</button>
+
+    </form>
+{% endblock %}
